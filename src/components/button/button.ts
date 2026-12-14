@@ -38,7 +38,6 @@ export class ClioButton extends LitElement {
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
     loadingLabel: { type: String, attribute: 'loading-label' },
-    formDisabled: { state: true },
   };
 
   static override styles = [
@@ -163,7 +162,6 @@ export class ClioButton extends LitElement {
   declare loading: boolean;
   /** Announced with the label while loading. */
   declare loadingLabel: string;
-  declare private formDisabled: boolean;
 
   private readonly internals: ElementInternals;
 
@@ -181,7 +179,6 @@ export class ClioButton extends LitElement {
     this.disabled = false;
     this.loading = false;
     this.loadingLabel = 'Loading';
-    this.formDisabled = false;
     // Capture at the host so page listeners never see a click on an inert button.
     this.addEventListener('click', this.guardClick, { capture: true });
     // Handled on the host so el.click() from script works like a native button.
@@ -193,11 +190,22 @@ export class ClioButton extends LitElement {
   }
 
   private get inert_(): boolean {
-    return this.disabled || this.formDisabled || this.loading;
+    return this.isDisabled || this.loading;
   }
 
-  formDisabledCallback(disabled: boolean): void {
-    this.formDisabled = disabled;
+  /**
+   * Disabled itself or by a disabled <fieldset>. Reads the property and the
+   * DOM rather than :disabled, because render() runs before Lit reflects the
+   * attribute, so :disabled can still describe the previous state.
+   */
+  private get isDisabled(): boolean {
+    return this.disabled || this.closest('fieldset:disabled') !== null;
+  }
+
+  formDisabledCallback(): void {
+    // Called for the element's own attribute and for an ancestor fieldset,
+    // sometimes in the middle of an update; schedule a fresh render after it.
+    queueMicrotask(() => this.requestUpdate());
   }
 
   private guardClick = (event: MouseEvent): void => {
@@ -262,7 +270,7 @@ export class ClioButton extends LitElement {
 
   override render() {
     if (this.href) {
-      const off = this.disabled || this.formDisabled;
+      const off = this.isDisabled;
       return html`<a
         class="control"
         part="control"
@@ -280,7 +288,7 @@ export class ClioButton extends LitElement {
       class="control"
       part="control"
       type="button"
-      ?disabled=${this.disabled || this.formDisabled}
+      ?disabled=${this.isDisabled}
       aria-disabled=${this.loading ? 'true' : nothing}
     >
       ${this.renderContent()}

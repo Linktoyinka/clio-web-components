@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Text field · Clio Web Components</title>
+    <meta name="description" content="clio-text-field: labelled text input with hint, inline errors and native validation." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/text-field.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <p class="text-sm text-text-muted"><code>&lt;clio-text-field&gt;</code></p>
+        <h1 class="page-title mt-1">Text field</h1>
+        <p class="lede">A labelled input that joins its form through <code>ElementInternals</code>. Hints and errors are wired to the input with <code>aria-describedby</code>; validation is the browser’s own.</p>
+
+        <h2 class="section-title">Label and hint</h2>
+        <example-block>
+          <div class="stack">
+            <clio-text-field label="Matter description" hint="Shown on bills and in the client portal" value="Estate administration"></clio-text-field>
+            <clio-text-field label="Client email" type="email" autocomplete="email" placeholder="name@example.com"></clio-text-field>
+          </div>
+        </example-block>
+
+        <h2 class="section-title">Validation</h2>
+        <p class="prose text-sm text-text-muted">
+          Errors appear after the field changes or the form is submitted, never while someone is
+          typing their first character. On submit the first invalid field gets focus. Try
+          submitting this empty, or a matter number that is not five digits.
+        </p>
+        <example-block>
+          <form id="validation-form" class="stack">
+            <clio-text-field label="Client" name="client" required></clio-text-field>
+            <clio-text-field label="Matter number" name="number" pattern="\d{5}" hint="Five digits, e.g. 00171" required></clio-text-field>
+            <div><clio-button type="submit">Check</clio-button></div>
+          </form>
+        </example-block>
+        <p class="mt-3 text-sm" role="status" id="validation-result"></p>
+
+        <h2 class="section-title">Server errors</h2>
+        <p class="prose text-sm text-text-muted">
+          Pass a Rails model error in <code>error</code>. The field is invalid until it is edited,
+          so the browser will not resubmit a value the server already rejected.
+        </p>
+        <example-block>
+          <div class="stack">
+            <clio-text-field label="Matter number" value="00142" error="Matter number 00142 is already used by 00142-Henderson"></clio-text-field>
+          </div>
+        </example-block>
+
+        <h2 class="section-title">Disabled and read-only</h2>
+        <example-block>
+          <div class="stack">
+            <clio-text-field label="Matter number" value="00142" readonly hint="Assigned when the matter was opened"></clio-text-field>
+            <clio-text-field label="Client" value="Margaret Henderson (Estate of)" disabled></clio-text-field>
+          </div>
+        </example-block>
+
+        <h2 class="section-title" id="api">API</h2>
+        <api-table tag="clio-text-field"></api-table>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>

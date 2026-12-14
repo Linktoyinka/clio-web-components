@@ -129,3 +129,31 @@ describe('<clio-button>', () => {
       .toHaveAttribute('rel', 'noopener');
   });
 });
+
+describe('<clio-button> disabled toggling', () => {
+  it('re-enables after disabled is cleared (React sets it true, then false)', async () => {
+    const { el } = await fixture<ClioButton>('<clio-button>Close matters</clio-button>');
+    el.disabled = true;
+    await el.updateComplete;
+    el.disabled = false;
+    await el.updateComplete;
+    expect(shadow<HTMLButtonElement>(el, 'button').disabled).toBe(false);
+    el.toggleAttribute('disabled', true);
+    await el.updateComplete;
+    el.removeAttribute('disabled');
+    await el.updateComplete;
+    expect(shadow<HTMLButtonElement>(el, 'button').disabled).toBe(false);
+  });
+
+  it('follows a fieldset being enabled again', async () => {
+    const { root } = await fixture(
+      '<form><fieldset disabled><clio-button type="submit">Save</clio-button></fieldset></form>',
+    );
+    const el = root.querySelector('clio-button')!;
+    root.querySelector('fieldset')!.disabled = false;
+    // formDisabledCallback schedules the re-render in a microtask.
+    await new Promise((r) => setTimeout(r));
+    await el.updateComplete;
+    expect(shadow<HTMLButtonElement>(el, 'button').disabled).toBe(false);
+  });
+});

@@ -97,6 +97,8 @@ export class ClioDataTable<Row extends DataTableRow = DataTableRow> extends LitE
     css`
       :host {
         display: block;
+        /* As a grid or flex item, never grow to the table's width; scroll instead. */
+        min-width: 0;
         color: var(--clio-color-text);
         font-size: var(--clio-font-size-sm);
         line-height: var(--clio-line-height-sm);

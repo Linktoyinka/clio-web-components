@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Rails (ERB) · Clio Web Components</title>
+    <meta name="description" content="Using Clio Web Components from server-rendered Rails views: a New matter form that submits natively." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/rails.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <h1 class="page-title">Rails (ERB)</h1>
+        <p class="lede">
+          The components are plain HTML tags, so a Rails view renders them like any other markup.
+          Because the fields are form-associated, <code>form_with</code> submits them natively:
+          no hidden inputs, no JavaScript submit handler, strong params unchanged.
+        </p>
+
+        <h2 class="section-title">A New matter form</h2>
+        <p class="prose text-sm text-text-muted">
+          The ERB on the left renders the form on the right. Submit it: the browser validates the
+          required fields first, then posts. This static site cannot post to a Rails server, so it
+          shows the <code>params</code> Rails would receive instead.
+        </p>
+        <div class="mt-5 grid gap-6 xl:grid-cols-2">
+          <code-block lang="erb" label="app/views/matters/_form.html.erb">
+            <%= form_with model: @matter, class: "grid gap-5" do |f| %>
+              <clio-text-field label="Client" name="matter[client_name]" required
+                value="<%= @matter.client_name %>"
+                error="<%= @matter.errors.full_messages_for(:client_name).first %>"></clio-text-field>
+
+              <clio-text-field label="Description" name="matter[description]" required
+                hint="Shown on bills and in the client portal"
+                value="<%= @matter.description %>"></clio-text-field>
+
+              <clio-select label="Practice area" name="matter[practice_area_id]"
+                placeholder="Choose a practice area" required>
+                <%= options_from_collection_for_select(
+                      PracticeArea.order(:name), :id, :name, @matter.practice_area_id) %>
+              </clio-select>
+
+              <clio-select label="Responsible attorney" name="matter[responsible_attorney_id]">
+                <%= options_from_collection_for_select(
+                      @firm.attorneys, :id, :name,
+                      @matter.responsible_attorney_id || current_user.id) %>
+              </clio-select>
+
+              <clio-text-field label="Open date" name="matter[open_date]" type="date"
+                value="<%= (@matter.open_date || Date.current).iso8601 %>"></clio-text-field>
+
+              <div class="flex gap-2">
+                <clio-button type="submit" name="commit" value="create">Create matter</clio-button>
+                <clio-button href="<%= matters_path %>" variant="secondary">Cancel</clio-button>
+              </div>
+            <% end %>
+          </code-block>
+          <div class="min-w-0">
+            <p class="code-label">Rendered HTML, live</p>
+            <div class="rounded-lg border border-border-strong p-4 sm:p-6">
+              <form id="matter-form" action="/matters" method="post" class="grid gap-5">
+                <input type="hidden" name="authenticity_token" value="sample-csrf-token" autocomplete="off" />
+                <clio-text-field label="Client" name="matter[client_name]" required></clio-text-field>
+                <clio-text-field label="Description" name="matter[description]" required hint="Shown on bills and in the client portal"></clio-text-field>
+                <clio-select label="Practice area" name="matter[practice_area_id]" placeholder="Choose a practice area" required>
+                  <option value="1">Corporate</option>
+                  <option value="2">Criminal defence</option>
+                  <option value="3">Employment</option>
+                  <option value="4">Family law</option>
+                  <option value="5">Real estate</option>
+                  <option value="6">Wills and estates</option>
+                </clio-select>
+                <clio-select label="Responsible attorney" name="matter[responsible_attorney_id]">
+                  <option value="17" selected>Priya Raghunathan</option>
+                  <option value="22">Daniel Mbeki</option>
+                  <option value="31">Hannah Lindqvist</option>
+                  <option value="34">Marc-André Gauthier</option>
+                </clio-select>
+                <clio-text-field label="Open date" name="matter[open_date]" type="date" value="2026-12-14"></clio-text-field>
+                <div class="row">
+                  <clio-button type="submit" name="commit" value="create">Create matter</clio-button>
+                  <clio-button type="button" id="server-error" variant="secondary">Re-render with a model error</clio-button>
+                </div>
+              </form>
+            </div>
+            <div class="mt-4">
+              <p class="code-label" id="params-label">What Rails receives</p>
+              <pre id="params" class="code-output" tabindex="0" aria-labelledby="params-label">Submit the form to see params.</pre>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Set up</h2>
+        <ol class="prose text-sm">
+          <li>Copy <code>dist-lib/</code> into <code>vendor/javascript/clio-web-components/</code>, or install the package and let your bundler resolve it.</li>
+          <li>Pin it and load it once in the layout.</li>
+          <li>Link the tokens stylesheet. Override any token in your own CSS to theme the kit.</li>
+        </ol>
+        <code-block lang="ruby" label="config/importmap.rb">
+          pin "clio-web-components", to: "clio-web-components/clio.js"
+          pin_all_from "vendor/javascript/clio-web-components/chunks", under: "clio-web-components/chunks"
+        </code-block>
+        <code-block lang="erb" label="app/views/layouts/application.html.erb">
+          <%= stylesheet_link_tag "clio-web-components/tokens", "data-turbo-track": "reload" %>
+          <%= javascript_importmap_tags %>
+          <script type="module">import "clio-web-components"</script>
+        </code-block>
+        <code-block lang="css" label="app/assets/tailwind/application.css (with tailwindcss-rails v4)">
+          @import "tailwindcss";
+          @import "../../../vendor/javascript/clio-web-components/tokens.css";
+          @import "../../../vendor/javascript/clio-web-components/tailwind.css";
+          /* bg-primary, text-text-muted, rounded-md ... now come from the same tokens */
+        </code-block>
+
+        <h2 class="section-title">Turbo and Stimulus</h2>
+        <p class="prose text-sm text-text-muted">
+          Custom elements upgrade whenever they enter the page, so Turbo Drive navigations,
+          Turbo Frames and Turbo Streams need no extra wiring. Component events are ordinary DOM
+          events, so Stimulus actions bind to them directly.
+        </p>
+        <code-block lang="erb" label="Bulk actions with Stimulus">
+          <div data-controller="bulk">
+            <clio-data-table label="Matters" selectable
+              data-action="clio-selection-change->bulk#update" ...></clio-data-table>
+            <clio-button variant="danger" data-bulk-target="close" disabled
+              data-action="bulk#confirm">Close matters</clio-button>
+          </div>
+        </code-block>
+        <code-block lang="js" label="app/javascript/controllers/bulk_controller.js">
+          import { Controller } from "@hotwired/stimulus"
+
+          export default class extends Controller {
+            static targets = ["close"]
+
+            update(event) {
+              this.selected = event.detail.selected
+              this.closeTarget.disabled = this.selected.length === 0
+            }
+          }
+        </code-block>
+        <p class="prose text-sm text-text-muted">
+          One caveat: until the script loads, a form with these fields cannot be submitted, since
+          nothing has registered them yet. Load the bundle in the <code>&lt;head&gt;</code> as above.
+        </p>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>

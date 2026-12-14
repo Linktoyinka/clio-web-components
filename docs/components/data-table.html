@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Data table · Clio Web Components</title>
+    <meta name="description" content="clio-data-table: sortable, selectable tables with empty and loading states." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/data-table.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <p class="text-sm text-text-muted"><code>&lt;clio-data-table&gt;</code></p>
+        <h1 class="page-title mt-1">Data table</h1>
+        <p class="lede">Lists of matters, contacts or bills. A real <code>&lt;table&gt;</code> with sortable headers that set <code>aria-sort</code>, labelled row checkboxes, and empty and loading states.</p>
+
+        <h2 class="section-title">Sort and select</h2>
+        <p class="prose text-sm text-text-muted">Sort by a header button; select rows with the checkboxes or Space. The table reports the selected ids in <code>clio-selection-change</code>.</p>
+        <div class="example">
+          <div class="example-preview">
+            <clio-data-table id="matters-table" label="Open matters" selectable></clio-data-table>
+            <p class="mt-3 text-sm" role="status" id="selection-result">No matters selected</p>
+          </div>
+        </div>
+        <code-block lang="js" label="Columns and rows">
+          table.columns = [
+            { key: 'number', label: 'Matter', sortable: true, href: (m) => `/matters/${m.id}` },
+            { key: 'client', label: 'Client', sortable: true },
+            { key: 'attorney', label: 'Responsible attorney', sortable: true },
+            { key: 'opened', label: 'Open date', sortable: true, type: 'date', format: formatDate },
+            { key: 'unbilled', label: 'Unbilled', sortable: true, type: 'number', format: formatMoney },
+          ];
+          table.rows = matters;
+          table.addEventListener('clio-selection-change', (e) => console.log(e.detail.selected));
+        </code-block>
+
+        <h2 class="section-title">Loading and empty</h2>
+        <div class="example">
+          <div class="example-preview">
+            <div class="row mb-4">
+              <clio-button id="reload" variant="secondary" size="sm">Reload bills</clio-button>
+              <clio-button id="clear" variant="secondary" size="sm">Show empty</clio-button>
+            </div>
+            <clio-data-table id="bills-table" label="Bills awaiting approval" empty-label="No bills are waiting for approval"></clio-data-table>
+          </div>
+        </div>
+
+        <h2 class="section-title">From a server template</h2>
+        <p class="prose text-sm text-text-muted">Columns and rows can also be JSON attributes, and <code>manual-sort</code> leaves ordering to the server.</p>
+        <code-block lang="erb" label="app/views/matters/index.html.erb">
+          <clio-data-table label="Matters" manual-sort
+            sort-key="<%= params[:sort] %>" sort-direction="<%= params[:direction] %>"
+            columns="<%= matter_columns.to_json %>" rows="<%= @matters.as_json(only: %i[id number client]).to_json %>">
+          </clio-data-table>
+        </code-block>
+
+        <h2 class="section-title" id="api">API</h2>
+        <api-table tag="clio-data-table"></api-table>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>

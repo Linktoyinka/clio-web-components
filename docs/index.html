@@ -4,189 +4,149 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Foundations · Clio Web Components</title>
+    <title>Clio Web Components</title>
     <meta
       name="description"
-      content="Design tokens for Clio Web Components: colour, type, spacing, radius, focus and elevation as CSS custom properties, mapped to Tailwind CSS v4."
+      content="A design-system starter for Clio: tokens and accessible, form-associated Web Components that work the same in Rails views and React."
     />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="data:," />
-    <script type="module" src="./src/foundations.ts"></script>
+    <script type="module" src="/src/pages/overview.ts"></script>
   </head>
   <body class="min-h-dvh bg-surface text-text antialiased">
-    <a
-      href="#main"
-      class="sr-only rounded-md bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10"
-      >Skip to content</a
-    >
-    <header class="border-b border-border">
-      <div class="mx-auto flex h-14 max-w-[80rem] items-center gap-3 px-4 sm:px-6">
-        <a
-          href="./"
-          class="flex items-center gap-2.5 font-semibold"
-          aria-label="Clio Web Components, home"
-        >
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-            <rect x="1" y="1" width="20" height="20" rx="5" fill="var(--clio-color-primary)" />
-            <path
-              d="M7 8.5 4.5 11 7 13.5M15 8.5l2.5 2.5-2.5 2.5M12.2 7.5l-2.4 7"
-              fill="none"
-              stroke="#fff"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>Clio Web Components</span>
-        </a>
-        <span class="ml-auto text-xs text-text-muted">v0.1.0</span>
-      </div>
-    </header>
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <h1 class="page-title">Clio Web Components</h1>
+        <p class="lede">
+          A design-system starter: design tokens and six accessible Web Components in Clio's look.
+          The same tags work in a server-rendered Rails view, a Turbo frame and a React screen, so
+          one component library serves every part of the app.
+        </p>
+        <div class="row mt-6">
+          <clio-button href="/example.html">Open the Matters example</clio-button>
+          <clio-button href="/rails.html" variant="secondary">See it in a Rails form</clio-button>
+        </div>
 
-    <div class="mx-auto max-w-[80rem] px-4 sm:px-6 md:grid md:grid-cols-[12rem_1fr] md:gap-10">
-      <nav aria-label="Documentation" class="border-b border-border py-3 md:border-0 md:py-8">
-        <ul class="flex gap-1 overflow-x-auto text-sm md:flex-col">
-          <li>
-            <a
-              href="./"
-              aria-current="page"
-              class="block rounded-md bg-primary-subtle px-3 py-2 font-medium text-primary-active"
-              >Foundations</a
+        <h2 class="section-title">Why Web Components for a Rails and TypeScript codebase</h2>
+        <dl class="mt-5 grid max-w-[52rem] gap-x-10 gap-y-6 sm:grid-cols-2">
+          <div>
+            <dt class="font-semibold">One library for every rendering path</dt>
+            <dd class="mt-1 text-sm text-text-muted">
+              ERB views, Turbo frames, Stimulus controllers and React islands all use
+              <code>&lt;clio-button&gt;</code>. No wrapper package per framework, no second
+              implementation that drifts.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Forms stay plain forms</dt>
+            <dd class="mt-1 text-sm text-text-muted">
+              Fields are form-associated through <code>ElementInternals</code>. A
+              <code>form_with</code> form submits them natively, required and pattern checks run in
+              the browser, and strong params need no changes.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Themed with CSS, not rebuilds</dt>
+            <dd class="mt-1 text-sm text-text-muted">
+              Every colour, size and radius is a CSS custom property. The Tailwind v4 theme maps to
+              the same tokens, so Tailwind markup and components never disagree.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Typed and documented from source</dt>
+            <dd class="mt-1 text-sm text-text-muted">
+              Strict TypeScript, a generated <code>custom-elements.json</code> for editor
+              autocomplete, and the API tables on these pages are built from it.
+            </dd>
+          </div>
+        </dl>
+
+        <h2 class="section-title">Components</h2>
+        <ul class="mt-4 max-w-[52rem] divide-y divide-border border-y border-border">
+          <li class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <a class="link" href="/components/button.html">Button</a>
+            <span class="text-sm text-text-muted"
+              >Primary, secondary and danger; loading; link; submits its form with name and
+              value.</span
+            >
+          </li>
+          <li class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <a class="link" href="/components/text-field.html">Text field</a>
+            <span class="text-sm text-text-muted"
+              >Label, hint, inline errors (including Rails model errors) and native
+              validation.</span
+            >
+          </li>
+          <li class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <a class="link" href="/components/select.html">Select</a>
+            <span class="text-sm text-text-muted"
+              >A styled native select that reads the options
+              <code>options_for_select</code> renders.</span
+            >
+          </li>
+          <li class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <a class="link" href="/components/dialog.html">Dialog</a>
+            <span class="text-sm text-text-muted"
+              >Modal with focus trap, Escape, focus return and a cancelable close for unsaved
+              work.</span
+            >
+          </li>
+          <li class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <a class="link" href="/components/toast.html">Toast</a>
+            <span class="text-sm text-text-muted"
+              >Polite live region; timers pause on hover and focus; renders a Rails flash.</span
+            >
+          </li>
+          <li class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <a class="link" href="/components/data-table.html">Data table</a>
+            <span class="text-sm text-text-muted"
+              >Sortable headers with <code>aria-sort</code>, row selection, empty and loading
+              states.</span
             >
           </li>
         </ul>
-      </nav>
 
-      <main id="main" class="min-w-0 py-8 md:py-10">
-        <h1 class="text-3xl font-semibold">Foundations</h1>
-        <p class="mt-3 max-w-[40rem] text-text-muted">
-          Every value the components use, as CSS custom properties. A Rails layout themes the whole
-          kit by overriding a token in plain CSS; the same tokens drive the Tailwind utilities, so
-          server-rendered markup and components never drift apart.
+        <h2 class="section-title">Quick start</h2>
+        <p class="prose text-sm text-text-muted">
+          Load the tokens and the bundle once in the layout. Each component also has its own entry,
+          so a page can load only what it uses.
         </p>
+        <code-block lang="erb" label="app/views/layouts/application.html.erb">
+          <%= stylesheet_link_tag "clio-web-components/tokens" %>
+          <%= javascript_importmap_tags %>
+          <script type="module">import "clio-web-components"</script>
+        </code-block>
+        <code-block lang="html" label="Any view">
+          <clio-text-field label="Client" name="matter[client_name]" required></clio-text-field>
+          <clio-button type="submit">Create matter</clio-button>
+        </code-block>
 
-        <section aria-labelledby="h-colour" class="mt-12">
-          <h2 id="h-colour" class="text-xl font-semibold">Colour</h2>
-          <p class="mt-2 max-w-[40rem] text-sm text-text-muted">
-            Components read the semantic names. The ratio is contrast against the white surface.
-          </p>
-          <div id="colour-groups" class="mt-6 grid gap-10"></div>
-        </section>
-
-        <section aria-labelledby="h-type" class="mt-16">
-          <h2 id="h-type" class="text-xl font-semibold">Type</h2>
-          <p class="mt-2 max-w-[40rem] text-sm text-text-muted">
-            Inter stands in for Clio's own typeface. Each size has a paired line height on a 4 px
-            rhythm.
-          </p>
-          <ul id="type-scale" class="mt-4 divide-y divide-border border-y border-border"></ul>
-        </section>
-
-        <section aria-labelledby="h-space" class="mt-16 grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 id="h-space" class="text-xl font-semibold">Spacing</h2>
-            <p class="mt-2 text-sm text-text-muted">
-              A 4 px grid. Tailwind's <code>p-4</code> and <code>--clio-space-4</code> are the same
-              16 px.
-            </p>
-            <ul id="spacing-scale" class="mt-4"></ul>
-          </div>
-          <div>
-            <h2 class="text-xl font-semibold">Radius and elevation</h2>
-            <p class="mt-2 text-sm text-text-muted">
-              8 px on buttons and fields. Shadows are kept for things that float over the page.
-            </p>
-            <dl class="mt-4 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 text-sm">
-              <dt class="size-12 rounded-sm border border-border-strong" aria-hidden="true"></dt>
-              <dd>
-                <code>--clio-radius-sm</code>
-                <span class="text-text-muted">4 px, checkboxes and tags</span>
-              </dd>
-              <dt class="size-12 rounded-md border border-border-strong" aria-hidden="true"></dt>
-              <dd>
-                <code>--clio-radius-md</code>
-                <span class="text-text-muted">8 px, buttons and fields</span>
-              </dd>
-              <dt class="size-12 rounded-lg bg-surface shadow-2" aria-hidden="true"></dt>
-              <dd>
-                <code>--clio-elevation-2</code>
-                <span class="text-text-muted">toasts and menus</span>
-              </dd>
-              <dt class="size-12 rounded-lg bg-surface shadow-3" aria-hidden="true"></dt>
-              <dd><code>--clio-elevation-3</code> <span class="text-text-muted">dialogs</span></dd>
-            </dl>
-          </div>
-        </section>
-
-        <section aria-labelledby="h-theme" class="mt-16">
-          <h2 id="h-theme" class="text-xl font-semibold">Focus and theming</h2>
-          <p class="mt-2 max-w-[40rem] text-sm text-text-muted">
-            The focus ring is a 2 px white gap and 2 px of the focus colour, so it shows on blue
-            buttons and on white rows. Pick a colour to re-theme the preview below with one CSS
-            variable; tab into it to see the ring.
-          </p>
-
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <label for="brand-colour" class="text-sm font-medium">Firm brand colour</label>
-            <input
-              id="brand-colour"
-              type="color"
-              value="#1a56ff"
-              class="h-10 w-14 cursor-pointer rounded-md border border-border-control bg-surface p-1"
-            />
-            <button
-              id="brand-colour-reset"
-              type="button"
-              class="h-10 rounded-md px-3 text-sm font-medium text-text-link hover:bg-surface-hover"
-            >
-              Reset
-            </button>
-            <output
-              id="brand-colour-value"
-              for="brand-colour"
-              class="basis-full text-xs text-text-muted tabular-nums sm:basis-auto"
-            ></output>
-          </div>
-
-          <div id="theme-preview" class="mt-4 rounded-lg border border-border p-4 sm:p-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div class="min-w-0">
-                <p class="text-xs text-text-muted">Matter</p>
-                <p class="text-lg font-semibold">00142-Henderson: Estate administration</p>
-                <p class="mt-0.5 text-sm text-text-muted">
-                  Margaret Henderson (Estate of) · Wills and estates ·
-                  <a
-                    href="#h-theme"
-                    class="font-medium text-primary underline-offset-2 hover:underline"
-                    >Priya Raghunathan</a
-                  >
-                </p>
-              </div>
-              <div class="flex gap-2">
-                <button
-                  type="button"
-                  class="h-10 rounded-md border border-border-control bg-surface px-4 text-sm font-medium hover:bg-surface-hover"
-                >
-                  Add time entry
-                </button>
-                <button
-                  type="button"
-                  class="h-10 rounded-md bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover"
-                >
-                  Create bill
-                </button>
-              </div>
-            </div>
-            <p class="mt-4 text-sm">6.4 hours unbilled since 2 November.</p>
-          </div>
-        </section>
+        <h2 class="section-title">How it is built</h2>
+        <ul class="prose text-sm">
+          <li>
+            Lit 3 and strict TypeScript. Shadow DOM for styles; real <code>&lt;button&gt;</code>,
+            <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;dialog&gt;</code> and
+            <code>&lt;table&gt;</code> inside, so behaviour comes from the platform.
+          </li>
+          <li>
+            Vite library mode: one ES module bundle plus one entry per component, with Lit in a
+            shared chunk of about 8 kB gzipped.
+          </li>
+          <li>Tailwind CSS v4 for these docs, themed entirely from the tokens.</li>
+          <li>
+            Unit tests run in real headless Chrome with Vitest, because Shadow DOM, focus and form
+            association are what simulated DOMs get wrong. End-to-end tests run axe on every page at
+            desktop and mobile sizes.
+          </li>
+        </ul>
+        <p class="prose text-sm text-text-muted">
+          Clio's own typeface, Facility, is proprietary; Inter stands in. Sample matters and people
+          are fictional.
+        </p>
       </main>
     </div>
-
-    <footer class="border-t border-border">
-      <p class="mx-auto max-w-[80rem] px-4 py-6 text-xs text-text-muted sm:px-6">
-        Concept by Abdullahi Afolabi. Not affiliated with Clio.
-      </p>
-    </footer>
+    <!--#footer-->
   </body>
 </html>
