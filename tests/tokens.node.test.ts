@@ -126,7 +126,13 @@ describe('components', () => {
     const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter(
       (f) => f.endsWith('.ts') && !f.includes('.test.'),
     );
-    const refs = files.flatMap((f) => referencedTokens(readSource(`src/${f}`)));
+    // Component-scoped hooks (e.g. --clio-data-table-min-width) are optional
+    // per-component settings with fallbacks, not global tokens.
+    const components = readdirSync('src/components');
+    const scoped = (ref: string) => components.some((c) => ref.startsWith(`--clio-${c}-`));
+    const refs = files
+      .flatMap((f) => referencedTokens(readSource(`src/${f}`)))
+      .filter((ref) => !scoped(ref));
     expect(refs.length).toBeGreaterThan(30);
     for (const ref of refs) {
       expect(tokens.has(ref), ref).toBe(true);

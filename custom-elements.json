@@ -324,6 +324,595 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/data-table/data-table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A data table for lists like matters, contacts or bills: sortable columns,\nrow selection with select-all, and loading and empty states.\n\nIt renders a real <table>, so screen readers get rows, columns and headers\nfor free. Sorted columns carry aria-sort; sort buttons and checkboxes are\nordinary focusable controls.\n\nGive it data as properties (`el.columns = [...]; el.rows = [...]`) or, from\na server template, as JSON attributes (`columns='[...]' rows='[...]'`).",
+          "name": "ClioDataTable",
+          "cssProperties": [
+            {
+              "description": "Narrower than this, the table scrolls sideways. Default 48rem.",
+              "name": "--clio-data-table-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The table.",
+              "name": "table"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Shown when there are no rows and it is not loading.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the table (rendered as a visually hidden caption).",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "DataTableColumn<Row>[]"
+              },
+              "default": "[]",
+              "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "Row[]"
+              },
+              "default": "[]",
+              "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Row property that uniquely identifies a row. Default \"id\".",
+              "default": "'id'",
+              "attribute": "row-key"
+            },
+            {
+              "kind": "field",
+              "name": "rowLabelKey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Row property used to name each row's checkbox (\"Select 00142-Henderson\"). Defaults to the first column.",
+              "default": "''",
+              "attribute": "row-label-key"
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a checkbox column and a select-all checkbox.",
+              "default": "false",
+              "attribute": "selectable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Ids of selected rows.",
+              "default": "[]",
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "sortKey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "sort-key",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sortDirection",
+              "privacy": "public",
+              "type": {
+                "text": "SortDirection"
+              },
+              "default": "'ascending'",
+              "attribute": "sort-direction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "manualSort",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not reorder rows on sort; listen to clio-sort and supply sorted rows.",
+              "default": "false",
+              "attribute": "manual-sort"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows skeleton rows (or dims existing ones) and sets aria-busy.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'No results'",
+              "attribute": "empty-label"
+            },
+            {
+              "kind": "field",
+              "name": "sortedRows",
+              "type": {
+                "text": "Row[]"
+              },
+              "description": "The rows in display order (sorted unless manual-sort).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedRows",
+              "type": {
+                "text": "Row[]"
+              },
+              "description": "The selected row objects.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sortBy",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "optional": true,
+                  "type": {
+                    "text": "SortDirection"
+                  }
+                }
+              ],
+              "description": "Sorts by a column, as a header click would (fires clio-sort)."
+            }
+          ],
+          "events": [
+            {
+              "name": "clio-sort",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Cancelable. Before a header sorts; detail { key, direction }. With `manual-sort`, rows are not reordered, so a server can do it."
+            },
+            {
+              "name": "clio-selection-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Detail { selected } lists the selected row ids."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the table (rendered as a visually hidden caption).",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "DataTableColumn<Row>[]"
+              },
+              "default": "[]",
+              "fieldName": "columns"
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "Row[]"
+              },
+              "default": "[]",
+              "fieldName": "rows"
+            },
+            {
+              "name": "row-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Row property that uniquely identifies a row. Default \"id\".",
+              "default": "'id'",
+              "fieldName": "rowKey"
+            },
+            {
+              "name": "row-label-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Row property used to name each row's checkbox (\"Select 00142-Henderson\"). Defaults to the first column.",
+              "default": "''",
+              "fieldName": "rowLabelKey"
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a checkbox column and a select-all checkbox.",
+              "default": "false",
+              "fieldName": "selectable"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Ids of selected rows.",
+              "default": "[]",
+              "fieldName": "selected"
+            },
+            {
+              "name": "sort-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "sortKey"
+            },
+            {
+              "name": "sort-direction",
+              "type": {
+                "text": "SortDirection"
+              },
+              "default": "'ascending'",
+              "fieldName": "sortDirection"
+            },
+            {
+              "name": "manual-sort",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not reorder rows on sort; listen to clio-sort and supply sorted rows.",
+              "default": "false",
+              "fieldName": "manualSort"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows skeleton rows (or dims existing ones) and sets aria-busy.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "empty-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'No results'",
+              "fieldName": "emptyLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "clio-data-table",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ClioDataTable",
+          "declaration": {
+            "name": "ClioDataTable",
+            "module": "src/components/data-table/data-table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog built on the native <dialog>: the rest of the page becomes\ninert, it sits in the top layer, and it is labelled by its heading.\n\nFocus moves to the first [autofocus] element (else the first field or\nbutton) on open, Tab and Shift+Tab wrap inside it, and focus goes back to\nwhatever opened it on close.\n\nAny slotted element with `data-dialog-close` closes it; its `value` becomes\nthe dialog's returnValue.",
+          "name": "ClioDialog",
+          "cssParts": [
+            {
+              "description": "The native dialog.",
+              "name": "dialog"
+            },
+            {
+              "description": "Heading row.",
+              "name": "header"
+            },
+            {
+              "description": "Scrollable body.",
+              "name": "body"
+            },
+            {
+              "description": "Footer row.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The body.",
+              "name": ""
+            },
+            {
+              "description": "Optional text under the heading, read as the dialog's description.",
+              "name": "description"
+            },
+            {
+              "description": "Actions, right-aligned. Put the primary action last.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading text; also the dialog's accessible name. Required.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Close on a backdrop click. Off by default so a half-filled form is never lost.",
+              "default": "false",
+              "attribute": "light-dismiss"
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the X button.",
+              "default": "'Close'",
+              "attribute": "close-label"
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value of the control that closed the dialog, like HTMLDialogElement.returnValue."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the dialog. Same as setting `open`."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Closes the dialog with an optional return value."
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "DialogCloseSource"
+                  }
+                },
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Asks to close; listeners to clio-request-close may cancel it."
+            }
+          ],
+          "events": [
+            {
+              "name": "clio-request-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Cancelable. Before Escape, the close button or a backdrop click closes it; detail.source says which."
+            },
+            {
+              "name": "clio-open",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "After the dialog opens."
+            },
+            {
+              "name": "clio-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "After it closes. detail.returnValue is the value of the control that closed it."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading text; also the dialog's accessible name. Required.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Close on a backdrop click. Off by default so a half-filled form is never lost.",
+              "default": "false",
+              "fieldName": "lightDismiss"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the X button.",
+              "default": "'Close'",
+              "fieldName": "closeLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "clio-dialog",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ClioDialog",
+          "declaration": {
+            "name": "ClioDialog",
+            "module": "src/components/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/select/select.ts",
       "declarations": [
         {
@@ -1324,6 +1913,178 @@
           "declaration": {
             "name": "ClioTextField",
             "module": "src/components/text-field/text-field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/toast.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Toast notifications. Put one <clio-toast> in the layout; it is a polite\nlive region, so screen readers announce each message without moving focus.\n\nShow messages from script with `toast.show('Matter saved', { variant: 'success' })`,\nor render them from the server as children (a Rails flash):\n`<clio-toast><p data-variant=\"success\">Matter saved</p></clio-toast>`.\n\nTimers pause while the pointer is over a toast or focus is inside one, so\nnobody loses a message they are reading or about to act on. Errors stay\nuntil dismissed.",
+          "name": "ClioToast",
+          "cssParts": [
+            {
+              "description": "The live region holding the stack.",
+              "name": "region"
+            },
+            {
+              "description": "Each toast.",
+              "name": "toast"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Server-rendered messages. Each child element becomes a toast; `data-variant` and `data-duration` are read.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss time in ms for info and success toasts.",
+              "default": "6000",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "dismissLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for each toast's close button.",
+              "default": "'Dismiss'",
+              "attribute": "dismiss-label"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "ToastOptions"
+                  }
+                }
+              ],
+              "description": "Shows a message. Returns its id, for dismiss(id)."
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "default": "'api'",
+                  "type": {
+                    "text": "ToastDismissReason"
+                  }
+                }
+              ],
+              "description": "Removes a toast."
+            },
+            {
+              "kind": "field",
+              "name": "toasts",
+              "type": {
+                "text": "ToastDetail[]"
+              },
+              "description": "Every toast currently showing.",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "When a toast appears. detail: { id, message, variant }.",
+              "name": "clio-toast-show"
+            },
+            {
+              "description": "When one goes. detail adds `reason`: timeout, dismiss, action or api.",
+              "name": "clio-toast-dismiss"
+            },
+            {
+              "description": "When its action is used. detail: { id, message, variant }.",
+              "name": "clio-toast-action"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss time in ms for info and success toasts.",
+              "default": "6000",
+              "fieldName": "duration"
+            },
+            {
+              "name": "dismiss-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for each toast's close button.",
+              "default": "'Dismiss'",
+              "fieldName": "dismissLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "clio-toast",
+          "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "variant"
+        },
+        {
+          "kind": "variable",
+          "name": "duration"
+        },
+        {
+          "kind": "variable",
+          "name": "message"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ClioToast",
+          "declaration": {
+            "name": "ClioToast",
+            "module": "src/components/toast/toast.ts"
           }
         }
       ]
