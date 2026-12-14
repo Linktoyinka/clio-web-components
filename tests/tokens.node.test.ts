@@ -119,3 +119,17 @@ describe('Tailwind theme mapping', () => {
     expect(tailwindCss).toMatch(/@theme inline\s*\{/);
   });
 });
+
+describe('components', () => {
+  it('only read tokens that tokens.css defines', async () => {
+    const { readdirSync } = await import('node:fs');
+    const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter(
+      (f) => f.endsWith('.ts') && !f.includes('.test.'),
+    );
+    const refs = files.flatMap((f) => referencedTokens(readSource(`src/${f}`)));
+    expect(refs.length).toBeGreaterThan(30);
+    for (const ref of refs) {
+      expect(tokens.has(ref), ref).toBe(true);
+    }
+  });
+});

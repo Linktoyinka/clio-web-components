@@ -19,7 +19,7 @@ function componentEntries(): Record<string, string> {
   );
 }
 
-/** Ships the token stylesheets next to the JS so Rails can link them as-is. */
+/** Ships the token stylesheets and the element manifest next to the JS. */
 function emitTokenCss(): Plugin {
   return {
     name: 'clio-emit-token-css',
@@ -29,6 +29,14 @@ function emitTokenCss(): Plugin {
           type: 'asset',
           fileName: file,
           source: readFileSync(resolve(root, 'src/tokens', file), 'utf8'),
+        });
+      }
+      const manifest = resolve(root, 'custom-elements.json');
+      if (existsSync(manifest)) {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'custom-elements.json',
+          source: readFileSync(manifest, 'utf8'),
         });
       }
     },
@@ -43,13 +51,19 @@ export default defineConfig({
     emptyOutDir: true,
     target: 'es2022',
     sourcemap: true,
+    minify: true,
     lib: {
       entry: { clio: resolve(root, 'src/index.ts'), ...componentEntries() },
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,
     },
     rollupOptions: {
-      output: { chunkFileNames: 'chunks/[name]-[hash].js' },
+      output: {
+        chunkFileNames: 'chunks/[name]-[hash].js',
+        advancedChunks: {
+          groups: [{ name: 'lit', test: /node_modules[\\/](lit|lit-html|lit-element|@lit)[\\/]/ }],
+        },
+      },
     },
   },
 });
