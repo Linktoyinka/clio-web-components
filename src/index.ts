@@ -7,4 +7,7 @@
  * spacing from those custom properties.
  */
 export { defineElement } from './core/define.js';
+export * from './components/button/index.js';
+export * from './components/text-field/index.js';
+export * from './components/select/index.js';
 export const VERSION = '0.1.0';

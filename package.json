@@ -12,13 +12,17 @@
   ],
   "exports": {
     ".": "./dist-lib/clio.js",
+    "./button": "./dist-lib/button.js",
+    "./text-field": "./dist-lib/text-field.js",
+    "./select": "./dist-lib/select.js",
     "./tokens.css": "./dist-lib/tokens.css",
-    "./tailwind.css": "./dist-lib/tailwind.css"
+    "./tailwind.css": "./dist-lib/tailwind.css",
+    "./custom-elements.json": "./dist-lib/custom-elements.json"
   },
   "scripts": {
     "dev": "vite --port 4700 --strictPort",
     "build": "npm run build:lib && npm run build:docs",
-    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:lib": "cem analyze && vite build --config vite.lib.config.ts",
     "build:docs": "vite build",
     "preview": "vite preview --port 4701 --strictPort",
     "format": "prettier --write .",
@@ -26,12 +30,14 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "analyze": "cem analyze"
   },
   "dependencies": {
     "lit": "^3.3.3"
   },
   "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/inter": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -49,5 +55,6 @@
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "customElements": "custom-elements.json"
 }
