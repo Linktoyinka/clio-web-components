@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Toast · Clio Web Components</title>
+    <meta name="description" content="clio-toast: polite toast notifications that pause on hover and focus." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/toast.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <p class="text-sm text-text-muted"><code>&lt;clio-toast&gt;</code></p>
+        <h1 class="page-title mt-1">Toast</h1>
+        <p class="lede">Short confirmations after an action. One <code>&lt;clio-toast&gt;</code> in the layout is a polite live region, so screen readers announce messages without moving focus.</p>
+
+        <h2 class="section-title">Show a message</h2>
+        <p class="prose text-sm text-text-muted">
+          Info and success messages leave after six seconds; the timer pauses while the pointer
+          is over the stack or focus is inside it. Errors stay until dismissed.
+        </p>
+        <example-block>
+          <div class="row">
+            <clio-button id="toast-success" variant="secondary">Save time entry</clio-button>
+            <clio-button id="toast-action" variant="secondary">Close matter, with undo</clio-button>
+            <clio-button id="toast-error" variant="secondary">Fail a sync</clio-button>
+          </div>
+        </example-block>
+        <code-block lang="js" label="From script">
+          document.querySelector('clio-toast').show('0.4 h added to 00142-Henderson', {
+            variant: 'success',
+            action: { label: 'View entry', href: '/activities/88213' },
+          });
+        </code-block>
+
+        <h2 class="section-title">From a Rails flash</h2>
+        <p class="prose text-sm text-text-muted">Children become toasts when the page loads, so a redirect with <code>notice:</code> needs no JavaScript of its own.</p>
+        <code-block lang="erb" label="app/views/layouts/application.html.erb">
+          <clio-toast>
+            <% flash.each do |type, message| %>
+              <p data-variant="<%= type == "alert" ? "error" : "success" %>"><%= message %></p>
+            <% end %>
+          </clio-toast>
+        </code-block>
+        <clio-toast id="toaster"></clio-toast>
+
+        <h2 class="section-title" id="api">API</h2>
+        <api-table tag="clio-toast"></api-table>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>

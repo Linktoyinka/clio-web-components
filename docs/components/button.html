@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Button · Clio Web Components</title>
+    <meta name="description" content="clio-button: primary, secondary and danger buttons that submit forms natively." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/button.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <p class="text-sm text-text-muted"><code>&lt;clio-button&gt;</code></p>
+        <h1 class="page-title mt-1">Button</h1>
+        <p class="lede">A real <code>&lt;button&gt;</code> inside, so Enter, Space, focus and screen readers behave as they do everywhere else. Use one primary action per view.</p>
+
+        <h2 class="section-title">Variants</h2>
+        <p class="prose text-sm text-text-muted">Primary for the main action, secondary for everything else, danger only for actions that destroy or close something.</p>
+        <example-block>
+          <div class="row">
+            <clio-button>Create bill</clio-button>
+            <clio-button variant="secondary">Add time entry</clio-button>
+            <clio-button variant="danger">Close matter</clio-button>
+            <clio-button size="sm" variant="secondary">Small</clio-button>
+          </div>
+        </example-block>
+
+        <h2 class="section-title">Loading and disabled</h2>
+        <p class="prose text-sm text-text-muted">
+          Loading keeps the button focusable and announces the state, but ignores clicks, so a
+          bill is never sent twice. Disabled buttons leave the tab order.
+        </p>
+        <example-block>
+          <div class="row">
+            <clio-button id="send-bill" loading-label="Sending">Send bill BL-2291</clio-button>
+            <clio-button disabled>Merge contacts</clio-button>
+            <span id="send-status" class="text-sm text-text-muted" role="status"></span>
+          </div>
+        </example-block>
+
+        <h2 class="section-title">As a link</h2>
+        <p class="prose text-sm text-text-muted">With <code>href</code> it renders an <code>&lt;a&gt;</code>, for navigation that looks like an action.</p>
+        <example-block>
+          <clio-button href="/example.html" variant="secondary">Back to matters</clio-button>
+        </example-block>
+
+        <h2 class="section-title">In a form</h2>
+        <p class="prose text-sm text-text-muted">
+          <code>type="submit"</code> submits the surrounding form after the browser's validation,
+          and sends <code>name</code> and <code>value</code> like a native submitter, so Rails can
+          tell "Save" from "Save and add another" in <code>params[:commit]</code>.
+        </p>
+        <example-block>
+          <form id="button-form" class="stack">
+            <clio-text-field label="Contact name" name="contact[name]" value="Josée Tremblay" required></clio-text-field>
+            <div class="row">
+              <clio-button type="submit" name="commit" value="save">Save contact</clio-button>
+              <clio-button type="submit" name="commit" value="save_and_new" variant="secondary">Save and add another</clio-button>
+            </div>
+          </form>
+        </example-block>
+        <p class="mt-3 text-sm" role="status" id="button-form-result"></p>
+
+        <h2 class="section-title" id="api">API</h2>
+        <api-table tag="clio-button"></api-table>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>

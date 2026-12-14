@@ -6,3 +6,5 @@ playwright-report
 test-results
 package-lock.json
 custom-elements.json
+# Docs pages hold raw code samples inside <code-block>; Prettier would reflow them.
+docs/**/*.html

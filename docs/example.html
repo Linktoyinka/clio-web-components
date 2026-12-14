@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Matters example · Clio Web Components</title>
+    <meta name="description" content="A Matters list screen composed only from Clio Web Components: filters, sortable selectable table, New matter dialog and toasts." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/example.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 class="page-title">Matters</h1>
+            <p class="mt-1 text-sm text-text-muted" id="matter-count" aria-live="polite"></p>
+          </div>
+          <clio-button id="new-matter">
+            <svg slot="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            New matter
+          </clio-button>
+        </div>
+
+        <form id="filters" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]" role="search" aria-label="Filter matters">
+          <clio-text-field id="q" label="Search" type="search" placeholder="Matter, client or description" autocomplete="off"></clio-text-field>
+          <clio-select id="status" label="Status">
+            <option value="">All statuses</option>
+            <option value="Open">Open</option>
+            <option value="Pending">Pending</option>
+            <option value="Closed">Closed</option>
+          </clio-select>
+          <clio-select id="area" label="Practice area"></clio-select>
+          <clio-select id="attorney" label="Responsible attorney"></clio-select>
+        </form>
+
+        <div class="mt-4 flex min-h-10 flex-wrap items-center gap-3">
+          <p id="selection-summary" class="text-sm font-medium" aria-live="polite"></p>
+          <clio-button id="close-selected" variant="danger" size="sm" hidden>Close matters</clio-button>
+          <clio-button id="clear-selection" variant="secondary" size="sm" hidden>Clear selection</clio-button>
+          <clio-button id="reset-filters" variant="secondary" size="sm" hidden>Clear filters</clio-button>
+        </div>
+
+        <clio-data-table id="matters" class="mt-2" label="Matters" selectable empty-label="No matters match these filters" sort-key="opened" sort-direction="descending"></clio-data-table>
+
+        <p class="mt-8 max-w-[42rem] text-sm text-text-muted">
+          This screen uses only the kit: <code>clio-text-field</code>, <code>clio-select</code>,
+          <code>clio-data-table</code>, <code>clio-dialog</code>, <code>clio-button</code> and
+          <code>clio-toast</code>, laid out with the Tailwind theme. Matters and people are
+          fictional. See the <a class="link" href="/rails.html">Rails form</a> for the same
+          fields posting to a server.
+        </p>
+
+        <clio-dialog id="matter-dialog" label="New matter">
+          <span slot="description">Time entries, bills and documents for this work will be filed under the matter.</span>
+          <form id="matter-form" class="grid gap-5">
+            <clio-text-field label="Client" name="client" required autocomplete="off" hint="Person or company, as on the engagement letter"></clio-text-field>
+            <clio-text-field label="Description" name="description" required></clio-text-field>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <clio-select label="Practice area" name="area" placeholder="Choose one" required></clio-select>
+              <clio-select label="Responsible attorney" name="attorney"></clio-select>
+            </div>
+            <clio-text-field label="Open date" name="opened" type="date" required></clio-text-field>
+          </form>
+          <clio-button slot="footer" variant="secondary" data-dialog-close>Cancel</clio-button>
+          <clio-button slot="footer" type="submit" form="matter-form">Create matter</clio-button>
+        </clio-dialog>
+
+        <clio-dialog id="close-dialog" label="Close matters?" size="sm">
+          <p id="close-dialog-text"></p>
+          <clio-button slot="footer" variant="secondary" data-dialog-close value="keep" autofocus>Keep open</clio-button>
+          <clio-button slot="footer" variant="danger" data-dialog-close value="close">Close matters</clio-button>
+        </clio-dialog>
+
+        <clio-toast id="toaster"></clio-toast>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>React · Clio Web Components</title>
+    <meta name="description" content="Using Clio Web Components from React 19: properties, events and refs, no wrapper package." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/react.tsx"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <!--#header-->
+    <div class="site-body">
+      <!--#nav-->
+      <main id="main" class="site-main">
+        <h1 class="page-title">React</h1>
+        <p class="lede">
+          React 19 passes props to custom elements as properties and binds <code>on…</code> props
+          to their DOM events, so the same elements a Rails view renders work in a React screen
+          with no wrapper package.
+        </p>
+
+        <h2 class="section-title">A live React component</h2>
+        <p class="prose text-sm text-text-muted">
+          State lives in React: the filter text, the selected ids and whether the confirmation is
+          open. Select a few matters and close them.
+        </p>
+        <div class="example">
+          <div class="example-preview">
+            <div id="react-root" class="min-h-[30rem]"></div>
+          </div>
+        </div>
+        <code-file src="src/react/MattersPanel.tsx" lang="tsx" label="MattersPanel.tsx"></code-file>
+
+        <h2 class="section-title">What to know</h2>
+        <ul class="prose text-sm">
+          <li><strong>Arrays and objects</strong> such as <code>columns</code> and <code>rows</code> are set as properties, not serialised to attributes.</li>
+          <li><strong>Custom events</strong> use the event name after <code>on</code>: <code>onclio-selection-change</code>, <code>onclio-close</code>. Native <code>input</code>, <code>change</code> and <code>click</code> bubble out of the components, so <code>onInput</code> and <code>onClick</code> work as usual.</li>
+          <li><strong>Types</strong>: one declaration file adds the tags to <code>JSX.IntrinsicElements</code>, typed from the component classes.</li>
+          <li><strong>React 18</strong> sets everything as attributes and ignores custom events; wrap the elements with <code>@lit/react</code> there.</li>
+        </ul>
+        <code-file src="src/react/clio-jsx.d.ts" lang="ts" label="clio-jsx.d.ts"></code-file>
+      </main>
+    </div>
+    <!--#footer-->
+  </body>
+</html>
