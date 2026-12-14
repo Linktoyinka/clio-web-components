@@ -1,0 +1,48 @@
+/** Fictional sample matters used across tests. */
+export const matters = [
+  {
+    id: 142,
+    number: '00142-Henderson',
+    description: 'Estate administration',
+    client: 'Margaret Henderson (Estate of)',
+    attorney: 'Priya Raghunathan',
+    area: 'Wills and estates',
+    status: 'Open',
+    opened: '2026-02-14',
+    unbilled: 2240.5,
+  },
+  {
+    id: 157,
+    number: '00157-Okafor',
+    description: 'Commercial lease review, 1820 Hamilton St',
+    client: 'Okafor Dental Professional Corp.',
+    attorney: 'Daniel Mbeki',
+    area: 'Real estate',
+    status: 'Pending',
+    opened: '2026-06-03',
+    unbilled: 615,
+  },
+  {
+    id: 98,
+    number: '00098-Tremblay',
+    description: 'Parenting arrangement variation',
+    client: 'Josée Tremblay',
+    attorney: 'Priya Raghunathan',
+    area: 'Family law',
+    status: 'Open',
+    opened: '2025-11-27',
+    unbilled: null,
+  },
+  {
+    id: 163,
+    number: '00163-Prairie Seed Co-op',
+    description: 'Shareholder agreement',
+    client: 'Prairie Seed Co-operative Ltd.',
+    attorney: 'Hannah Lindqvist',
+    area: 'Corporate',
+    status: 'Closed',
+    opened: '2026-08-19',
+    unbilled: 12980,
+  },
+];
+export type Matter = (typeof matters)[number];

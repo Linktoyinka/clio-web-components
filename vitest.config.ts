@@ -11,7 +11,7 @@ const channel = process.env.PW_CHANNEL ?? 'chrome';
 
 export default defineConfig({
   // Pre-bundle up front so Vite never reloads the browser mid-run.
-  optimizeDeps: { include: ['lit', 'lit/directives/live.js'] },
+  optimizeDeps: { include: ['lit', 'lit/directives/live.js', 'lit/directives/repeat.js'] },
   test: {
     projects: [
       {
