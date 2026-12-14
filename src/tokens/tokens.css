@@ -1,0 +1,154 @@
+/*
+ * Clio Web Components: design tokens.
+ *
+ * Every component reads these custom properties through its shadow root, so a
+ * host app themes the kit with plain CSS: override a token on :root, on a
+ * layout wrapper, or on a single element. No build step needed on the host.
+ *
+ * Two layers:
+ *   1. Palette (--clio-palette-*): raw values. Do not use in components.
+ *   2. Semantic (--clio-color-*, --clio-space-*, ...): what components use.
+ */
+
+:root {
+  /* Palette: brand blue (from clio.com, #1A56FF) */
+  --clio-palette-blue-50: #eef3ff;
+  --clio-palette-blue-100: #dbe5ff;
+  --clio-palette-blue-200: #b8cbff;
+  --clio-palette-blue-500: #1a56ff;
+  --clio-palette-blue-600: #0f45dc;
+  --clio-palette-blue-700: #0b36ad;
+
+  /* Palette: neutrals, slightly cool */
+  --clio-palette-neutral-0: #ffffff;
+  --clio-palette-neutral-25: #fafbfc;
+  --clio-palette-neutral-50: #f3f5f8;
+  --clio-palette-neutral-100: #e7eaef;
+  --clio-palette-neutral-200: #d3d8df;
+  --clio-palette-neutral-400: #7b8491;
+  --clio-palette-neutral-600: #535b66;
+  --clio-palette-neutral-700: #3a414b;
+  --clio-palette-neutral-900: #16191e;
+
+  /* Palette: feedback */
+  --clio-palette-red-50: #fdf1f0;
+  --clio-palette-red-600: #c22c1d;
+  --clio-palette-red-700: #9d2216;
+  --clio-palette-green-50: #edf8f1;
+  --clio-palette-green-700: #156c3b;
+  --clio-palette-amber-50: #fdf5e6;
+  --clio-palette-amber-700: #8a5300;
+
+  /* Colour: text */
+  --clio-color-text: var(--clio-palette-neutral-900);
+  --clio-color-text-muted: var(--clio-palette-neutral-600);
+  --clio-color-text-inverse: var(--clio-palette-neutral-0);
+  --clio-color-text-link: var(--clio-palette-blue-600);
+  --clio-color-text-danger: var(--clio-palette-red-600);
+  --clio-color-text-success: var(--clio-palette-green-700);
+  --clio-color-text-warning: var(--clio-palette-amber-700);
+
+  /* Colour: surfaces */
+  --clio-color-surface: var(--clio-palette-neutral-0);
+  --clio-color-surface-subtle: var(--clio-palette-neutral-25);
+  --clio-color-surface-sunken: var(--clio-palette-neutral-50);
+  --clio-color-surface-hover: var(--clio-palette-neutral-50);
+  --clio-color-surface-selected: var(--clio-palette-blue-50);
+  --clio-color-backdrop: rgb(22 25 30 / 0.48);
+
+  /* Colour: borders. --border is decorative; --border-control meets 3:1 for inputs. */
+  --clio-color-border: var(--clio-palette-neutral-100);
+  --clio-color-border-strong: var(--clio-palette-neutral-200);
+  --clio-color-border-control: var(--clio-palette-neutral-400);
+
+  /* Colour: actions */
+  --clio-color-primary: var(--clio-palette-blue-500);
+  --clio-color-primary-hover: var(--clio-palette-blue-600);
+  --clio-color-primary-active: var(--clio-palette-blue-700);
+  --clio-color-primary-subtle: var(--clio-palette-blue-50);
+  --clio-color-on-primary: var(--clio-palette-neutral-0);
+  --clio-color-danger: var(--clio-palette-red-600);
+  --clio-color-danger-hover: var(--clio-palette-red-700);
+  --clio-color-danger-subtle: var(--clio-palette-red-50);
+  --clio-color-on-danger: var(--clio-palette-neutral-0);
+  --clio-color-success-subtle: var(--clio-palette-green-50);
+  --clio-color-warning-subtle: var(--clio-palette-amber-50);
+  --clio-color-disabled: var(--clio-palette-neutral-100);
+  --clio-color-on-disabled: var(--clio-palette-neutral-600);
+
+  /* Type. Clio's own face (Facility) is proprietary; Inter stands in. */
+  --clio-font-sans:
+    'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --clio-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --clio-font-size-xs: 0.75rem;
+  --clio-font-size-sm: 0.875rem;
+  --clio-font-size-md: 1rem;
+  --clio-font-size-lg: 1.125rem;
+  --clio-font-size-xl: 1.375rem;
+  --clio-font-size-2xl: 1.75rem;
+  --clio-font-size-3xl: 2.25rem;
+  --clio-line-height-xs: 1rem;
+  --clio-line-height-sm: 1.25rem;
+  --clio-line-height-md: 1.5rem;
+  --clio-line-height-lg: 1.75rem;
+  --clio-line-height-xl: 1.875rem;
+  --clio-line-height-2xl: 2.25rem;
+  --clio-line-height-3xl: 2.75rem;
+  --clio-font-weight-regular: 400;
+  --clio-font-weight-medium: 500;
+  --clio-font-weight-semibold: 600;
+  --clio-font-weight-bold: 700;
+
+  /* Spacing: 4px grid */
+  --clio-space-0: 0;
+  --clio-space-1: 0.25rem;
+  --clio-space-2: 0.5rem;
+  --clio-space-3: 0.75rem;
+  --clio-space-4: 1rem;
+  --clio-space-5: 1.25rem;
+  --clio-space-6: 1.5rem;
+  --clio-space-8: 2rem;
+  --clio-space-10: 2.5rem;
+  --clio-space-12: 3rem;
+  --clio-space-16: 4rem;
+
+  /* Sizing: controls are at least 40px tall so they stay usable on touch */
+  --clio-control-height-sm: 2rem;
+  --clio-control-height-md: 2.5rem;
+  --clio-control-height-lg: 3rem;
+
+  /* Radius: 8px on buttons and inputs, matching clio.com */
+  --clio-radius-sm: 4px;
+  --clio-radius-md: 8px;
+  --clio-radius-lg: 12px;
+  --clio-radius-full: 9999px;
+
+  /* Focus ring: a 2px gap in the surface colour, then 2px of brand blue */
+  --clio-focus-ring-color: var(--clio-palette-blue-500);
+  --clio-focus-ring-width: 2px;
+  --clio-focus-ring-offset: 2px;
+  --clio-focus-ring:
+    0 0 0 var(--clio-focus-ring-offset) var(--clio-color-surface),
+    0 0 0 calc(var(--clio-focus-ring-offset) + var(--clio-focus-ring-width))
+      var(--clio-focus-ring-color);
+
+  /* Elevation: used sparingly. 1 = menus, 2 = toasts, 3 = dialogs */
+  --clio-elevation-0: none;
+  --clio-elevation-1: 0 1px 2px rgb(22 25 30 / 0.06), 0 2px 6px rgb(22 25 30 / 0.06);
+  --clio-elevation-2: 0 2px 4px rgb(22 25 30 / 0.06), 0 8px 20px rgb(22 25 30 / 0.1);
+  --clio-elevation-3: 0 4px 8px rgb(22 25 30 / 0.08), 0 20px 48px rgb(22 25 30 / 0.18);
+  --clio-z-dialog: 1000;
+  --clio-z-toast: 1100;
+
+  /* Motion */
+  --clio-duration-fast: 120ms;
+  --clio-duration-medium: 200ms;
+  --clio-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --clio-duration-fast: 0ms;
+    --clio-duration-medium: 0ms;
+  }
+}

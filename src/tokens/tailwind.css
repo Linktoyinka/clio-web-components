@@ -1,0 +1,89 @@
+/*
+ * Tailwind CSS v4 theme mapped onto the Clio tokens.
+ *
+ * Use after `@import "tailwindcss";` and the tokens file. `inline` makes each
+ * utility emit var(--clio-...) directly, so overriding a token at runtime
+ * (for a tenant theme, say) restyles Tailwind markup and the components together.
+ *
+ * The default Tailwind palette is removed on purpose: if a colour is not a
+ * token, it is not available as a utility.
+ */
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: var(--clio-palette-neutral-0);
+
+  --color-text: var(--clio-color-text);
+  --color-text-muted: var(--clio-color-text-muted);
+  --color-text-inverse: var(--clio-color-text-inverse);
+  --color-text-link: var(--clio-color-text-link);
+  --color-text-danger: var(--clio-color-text-danger);
+  --color-text-success: var(--clio-color-text-success);
+  --color-text-warning: var(--clio-color-text-warning);
+
+  --color-surface: var(--clio-color-surface);
+  --color-surface-subtle: var(--clio-color-surface-subtle);
+  --color-surface-sunken: var(--clio-color-surface-sunken);
+  --color-surface-hover: var(--clio-color-surface-hover);
+  --color-surface-selected: var(--clio-color-surface-selected);
+
+  --color-border: var(--clio-color-border);
+  --color-border-strong: var(--clio-color-border-strong);
+  --color-border-control: var(--clio-color-border-control);
+
+  --color-primary: var(--clio-color-primary);
+  --color-primary-hover: var(--clio-color-primary-hover);
+  --color-primary-active: var(--clio-color-primary-active);
+  --color-primary-subtle: var(--clio-color-primary-subtle);
+  --color-on-primary: var(--clio-color-on-primary);
+  --color-danger: var(--clio-color-danger);
+  --color-danger-hover: var(--clio-color-danger-hover);
+  --color-danger-subtle: var(--clio-color-danger-subtle);
+  --color-on-danger: var(--clio-color-on-danger);
+  --color-success-subtle: var(--clio-color-success-subtle);
+  --color-warning-subtle: var(--clio-color-warning-subtle);
+
+  --font-sans: var(--clio-font-sans);
+  --font-mono: var(--clio-font-mono);
+
+  --text-*: initial;
+  --text-xs: var(--clio-font-size-xs);
+  --text-xs--line-height: var(--clio-line-height-xs);
+  --text-sm: var(--clio-font-size-sm);
+  --text-sm--line-height: var(--clio-line-height-sm);
+  --text-base: var(--clio-font-size-md);
+  --text-base--line-height: var(--clio-line-height-md);
+  --text-lg: var(--clio-font-size-lg);
+  --text-lg--line-height: var(--clio-line-height-lg);
+  --text-xl: var(--clio-font-size-xl);
+  --text-xl--line-height: var(--clio-line-height-xl);
+  --text-2xl: var(--clio-font-size-2xl);
+  --text-2xl--line-height: var(--clio-line-height-2xl);
+  --text-3xl: var(--clio-font-size-3xl);
+  --text-3xl--line-height: var(--clio-line-height-3xl);
+
+  --font-weight-*: initial;
+  --font-weight-normal: var(--clio-font-weight-regular);
+  --font-weight-medium: var(--clio-font-weight-medium);
+  --font-weight-semibold: var(--clio-font-weight-semibold);
+  --font-weight-bold: var(--clio-font-weight-bold);
+
+  /* p-1 = 4px, p-4 = 16px: the token grid and Tailwind's agree */
+  --spacing: var(--clio-space-1);
+
+  --radius-*: initial;
+  --radius-sm: var(--clio-radius-sm);
+  --radius-md: var(--clio-radius-md);
+  --radius-lg: var(--clio-radius-lg);
+  --radius-full: var(--clio-radius-full);
+
+  --shadow-*: initial;
+  --shadow-1: var(--clio-elevation-1);
+  --shadow-2: var(--clio-elevation-2);
+  --shadow-3: var(--clio-elevation-3);
+  --shadow-focus: var(--clio-focus-ring);
+
+  --ease-standard: var(--clio-easing-standard);
+}
