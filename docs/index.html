@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Foundations · Clio Web Components</title>
+    <meta
+      name="description"
+      content="Design tokens for Clio Web Components: colour, type, spacing, radius, focus and elevation as CSS custom properties, mapped to Tailwind CSS v4."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="./src/foundations.ts"></script>
+  </head>
+  <body class="min-h-dvh bg-surface text-text antialiased">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10"
+      >Skip to content</a
+    >
+    <header class="border-b border-border">
+      <div class="mx-auto flex h-14 max-w-[80rem] items-center gap-3 px-4 sm:px-6">
+        <a
+          href="./"
+          class="flex items-center gap-2.5 font-semibold"
+          aria-label="Clio Web Components, home"
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="1" y="1" width="20" height="20" rx="5" fill="var(--clio-color-primary)" />
+            <path
+              d="M7 8.5 4.5 11 7 13.5M15 8.5l2.5 2.5-2.5 2.5M12.2 7.5l-2.4 7"
+              fill="none"
+              stroke="#fff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Clio Web Components</span>
+        </a>
+        <span class="ml-auto text-xs text-text-muted">v0.1.0</span>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-[80rem] px-4 sm:px-6 md:grid md:grid-cols-[12rem_1fr] md:gap-10">
+      <nav aria-label="Documentation" class="border-b border-border py-3 md:border-0 md:py-8">
+        <ul class="flex gap-1 overflow-x-auto text-sm md:flex-col">
+          <li>
+            <a
+              href="./"
+              aria-current="page"
+              class="block rounded-md bg-primary-subtle px-3 py-2 font-medium text-primary-active"
+              >Foundations</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <main id="main" class="min-w-0 py-8 md:py-10">
+        <h1 class="text-3xl font-semibold">Foundations</h1>
+        <p class="mt-3 max-w-[40rem] text-text-muted">
+          Every value the components use, as CSS custom properties. A Rails layout themes the whole
+          kit by overriding a token in plain CSS; the same tokens drive the Tailwind utilities, so
+          server-rendered markup and components never drift apart.
+        </p>
+
+        <section aria-labelledby="h-colour" class="mt-12">
+          <h2 id="h-colour" class="text-xl font-semibold">Colour</h2>
+          <p class="mt-2 max-w-[40rem] text-sm text-text-muted">
+            Components read the semantic names. The ratio is contrast against the white surface.
+          </p>
+          <div id="colour-groups" class="mt-6 grid gap-10"></div>
+        </section>
+
+        <section aria-labelledby="h-type" class="mt-16">
+          <h2 id="h-type" class="text-xl font-semibold">Type</h2>
+          <p class="mt-2 max-w-[40rem] text-sm text-text-muted">
+            Inter stands in for Clio's own typeface. Each size has a paired line height on a 4 px
+            rhythm.
+          </p>
+          <ul id="type-scale" class="mt-4 divide-y divide-border border-y border-border"></ul>
+        </section>
+
+        <section aria-labelledby="h-space" class="mt-16 grid gap-10 lg:grid-cols-2">
+          <div>
+            <h2 id="h-space" class="text-xl font-semibold">Spacing</h2>
+            <p class="mt-2 text-sm text-text-muted">
+              A 4 px grid. Tailwind's <code>p-4</code> and <code>--clio-space-4</code> are the same
+              16 px.
+            </p>
+            <ul id="spacing-scale" class="mt-4"></ul>
+          </div>
+          <div>
+            <h2 class="text-xl font-semibold">Radius and elevation</h2>
+            <p class="mt-2 text-sm text-text-muted">
+              8 px on buttons and fields. Shadows are kept for things that float over the page.
+            </p>
+            <dl class="mt-4 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 text-sm">
+              <dt class="size-12 rounded-sm border border-border-strong" aria-hidden="true"></dt>
+              <dd>
+                <code>--clio-radius-sm</code>
+                <span class="text-text-muted">4 px, checkboxes and tags</span>
+              </dd>
+              <dt class="size-12 rounded-md border border-border-strong" aria-hidden="true"></dt>
+              <dd>
+                <code>--clio-radius-md</code>
+                <span class="text-text-muted">8 px, buttons and fields</span>
+              </dd>
+              <dt class="size-12 rounded-lg bg-surface shadow-2" aria-hidden="true"></dt>
+              <dd>
+                <code>--clio-elevation-2</code>
+                <span class="text-text-muted">toasts and menus</span>
+              </dd>
+              <dt class="size-12 rounded-lg bg-surface shadow-3" aria-hidden="true"></dt>
+              <dd><code>--clio-elevation-3</code> <span class="text-text-muted">dialogs</span></dd>
+            </dl>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-theme" class="mt-16">
+          <h2 id="h-theme" class="text-xl font-semibold">Focus and theming</h2>
+          <p class="mt-2 max-w-[40rem] text-sm text-text-muted">
+            The focus ring is a 2 px white gap and 2 px of the focus colour, so it shows on blue
+            buttons and on white rows. Pick a colour to re-theme the preview below with one CSS
+            variable; tab into it to see the ring.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <label for="brand-colour" class="text-sm font-medium">Firm brand colour</label>
+            <input
+              id="brand-colour"
+              type="color"
+              value="#1a56ff"
+              class="h-10 w-14 cursor-pointer rounded-md border border-border-control bg-surface p-1"
+            />
+            <button
+              id="brand-colour-reset"
+              type="button"
+              class="h-10 rounded-md px-3 text-sm font-medium text-text-link hover:bg-surface-hover"
+            >
+              Reset
+            </button>
+            <output
+              id="brand-colour-value"
+              for="brand-colour"
+              class="basis-full text-xs text-text-muted tabular-nums sm:basis-auto"
+            ></output>
+          </div>
+
+          <div id="theme-preview" class="mt-4 rounded-lg border border-border p-4 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-xs text-text-muted">Matter</p>
+                <p class="text-lg font-semibold">00142-Henderson: Estate administration</p>
+                <p class="mt-0.5 text-sm text-text-muted">
+                  Margaret Henderson (Estate of) · Wills and estates ·
+                  <a
+                    href="#h-theme"
+                    class="font-medium text-primary underline-offset-2 hover:underline"
+                    >Priya Raghunathan</a
+                  >
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  class="h-10 rounded-md border border-border-control bg-surface px-4 text-sm font-medium hover:bg-surface-hover"
+                >
+                  Add time entry
+                </button>
+                <button
+                  type="button"
+                  class="h-10 rounded-md bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover"
+                >
+                  Create bill
+                </button>
+              </div>
+            </div>
+            <p class="mt-4 text-sm">6.4 hours unbilled since 2 November.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="border-t border-border">
+      <p class="mx-auto max-w-[80rem] px-4 py-6 text-xs text-text-muted sm:px-6">
+        Concept by Abdullahi Afolabi. Not affiliated with Clio.
+      </p>
+    </footer>
+  </body>
+</html>
