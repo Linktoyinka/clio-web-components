@@ -9,3 +9,6 @@ playwright-report
 *.tsbuildinfo
 dist
 dist-lib
+
+.vercel
+.env*
